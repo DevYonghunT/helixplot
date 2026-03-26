@@ -22,7 +22,7 @@ export function AppShell({
             <div className="flex-1 relative min-h-0 w-full mx-auto max-w-[1200px] flex flex-col">
                 {/* Canvas Wrapper: Grows to fill */}
                 <div className="flex-1 relative p-3 flex flex-col min-h-0">
-                    <div className="flex-1 relative rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] overflow-hidden w-full h-full">
+                    <div className="flex-1 relative rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden w-full h-full">
                         {canvas}
 
                         {/* Desktop floating panel */}

@@ -111,7 +111,7 @@ export function ParameterSlider({ params, onUpdate }: ParameterSliderProps) {
     if (entries.length === 0) return null;
 
     return (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] overflow-hidden">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
             <button
                 onClick={() => setCollapsed(!collapsed)}
                 className="w-full flex items-center justify-between px-3 py-2 hover:bg-[var(--bg-button)] transition-colors"

@@ -79,7 +79,7 @@ export class CanvasErrorBoundary extends React.Component<
     render() {
         if (this.state.hasError) {
             return (
-                <div className="flex items-center justify-center h-full w-full bg-[var(--card)] rounded-2xl">
+                <div className="flex items-center justify-center h-full w-full bg-[var(--card)] rounded-lg">
                     <div className="text-center p-4">
                         <p className="text-sm text-[var(--muted)]">{i18n.t('error.canvas_error')}</p>
                         <button

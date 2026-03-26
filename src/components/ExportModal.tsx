@@ -66,7 +66,7 @@ export function ExportModal({ open, onClose, code, latex }: ExportModalProps) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={t('export.title')}
-                className="w-full max-w-sm bg-[var(--card)] rounded-3xl shadow-2xl border border-[var(--border)] overflow-hidden"
+                className="w-full max-w-sm bg-[var(--card)] rounded-xl shadow-sm border border-[var(--border)] overflow-hidden"
                 onClick={e => e.stopPropagation()}
             >
                 <div className="p-4 border-b border-[var(--border)] flex justify-between items-center bg-[var(--bg)]">
@@ -83,7 +83,7 @@ export function ExportModal({ open, onClose, code, latex }: ExportModalProps) {
                 <div className="p-4 flex flex-col gap-3">
                     <button
                         onClick={handleDownloadPNG}
-                        className="flex items-center gap-3 w-full p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
+                        className="flex items-center gap-3 w-full p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
                     >
                         <Download size={20} className="text-[var(--accent)] shrink-0" />
                         <div>
@@ -94,7 +94,7 @@ export function ExportModal({ open, onClose, code, latex }: ExportModalProps) {
 
                     <button
                         onClick={handleCopyLink}
-                        className="flex items-center gap-3 w-full p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
+                        className="flex items-center gap-3 w-full p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
                     >
                         <Link size={20} className="text-[var(--accent)] shrink-0" />
                         <div>
@@ -105,7 +105,7 @@ export function ExportModal({ open, onClose, code, latex }: ExportModalProps) {
 
                     <button
                         onClick={handleCopyCode}
-                        className="flex items-center gap-3 w-full p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
+                        className="flex items-center gap-3 w-full p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] hover:bg-[var(--bg-button)] transition-colors text-left"
                     >
                         <Copy size={20} className="text-[var(--accent)] shrink-0" />
                         <div>

@@ -140,7 +140,7 @@ const AxisTicks: React.FC<{ extent: number }> = ({ extent }) => {
 // Inner Component to handle Scene Logic with useThree
 const SceneContent = ({
     data, mode, type, showDiagramElements = false, themes, playbackRt, config, driveClock
-}: ViewportProps & { themes: any }) => {
+}: ViewportProps & { themes: PlaneTheme }) => {
     const { camera, size, invalidate } = useThree();
 
     // Invalidate on data/config change
@@ -148,6 +148,7 @@ const SceneContent = ({
         invalidate();
     }, [data, config, mode, themes, size, invalidate]);
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- OrbitControls ref type varies across drei versions
     const controlsRef = useRef<any>(null);
 
     const [fitReady, setFitReady] = useState(false);
@@ -365,14 +366,20 @@ const SceneContent = ({
         return () => cancelAnimationFrame(raf);
     }, [stagedData, finalExtent, center, is3D, camera, mode, size, type]);
 
+    // Read theme-aware curve color from CSS variable
+    const curveColor = React.useMemo(() => {
+        const style = getComputedStyle(document.documentElement);
+        return style.getPropertyValue('--curve-color').trim() || '#1e293b';
+    }, [themes]); // re-read when theme changes
+
     const planeVisibleScale = fitReady ? 1 : 0.0001;
     // Map nice theme keys
     // Z Plane corresponds to XY Projection (user sees XY)
-    const themeZ = themes.z || themes.xy || DEFAULT_THEME_FALLBACK.z;
+    const themeZ = themes.xy || DEFAULT_THEME_FALLBACK.z;
     // Y Plane corresponds to XZ Projection (user sees XZ)
-    const themeY = themes.y || themes.xz || DEFAULT_THEME_FALLBACK.y;
+    const themeY = themes.xz || DEFAULT_THEME_FALLBACK.y;
     // X Plane corresponds to YZ Projection (user sees YZ)
-    const themeX = themes.x || themes.yz || DEFAULT_THEME_FALLBACK.x;
+    const themeX = themes.yz || DEFAULT_THEME_FALLBACK.x;
 
     // Determine visibility based on Viewport Type
     // 3D: Show all (if enabled)
@@ -425,7 +432,7 @@ const SceneContent = ({
             <pointLight position={[-10, 5, -5]} intensity={0.4} />
 
             <group>
-                {(mode === 'curve' || mode === 'complex' || mode === 'auto') && <CurveRenderer data={stagedData} />}
+                {(mode === 'curve' || mode === 'complex' || mode === 'auto') && <CurveRenderer data={stagedData} color={curveColor} />}
                 {(mode === 'surface') && <SurfaceRenderer data={stagedData} />}
 
                 {showDiagramElements && (
@@ -548,9 +555,13 @@ const ResetViewOnDoubleClick: React.FC = () => {
     return null;
 };
 
-export const Viewport: React.FC<ViewportProps> = (props) => {
+export const Viewport: React.FC<ViewportProps> = React.memo((props) => {
     const is3D = props.type === '3d';
-    const themes = props.planeTheme || DEFAULT_THEME_FALLBACK;
+    const themes: PlaneTheme = props.planeTheme || {
+        xy: DEFAULT_THEME_FALLBACK.z,
+        xz: DEFAULT_THEME_FALLBACK.y,
+        yz: DEFAULT_THEME_FALLBACK.x,
+    };
 
     let bgLabel = "";
     if (is3D) bgLabel = props.showDiagramElements ? 'Diagram View' : '3D View';
@@ -577,4 +588,4 @@ export const Viewport: React.FC<ViewportProps> = (props) => {
             </CanvasErrorBoundary>
         </div>
     );
-};
+});

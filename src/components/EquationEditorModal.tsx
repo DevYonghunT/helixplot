@@ -109,7 +109,7 @@ function EquationEditorContent({
             />
 
             {/* Sheet */}
-            <div className="absolute inset-0 flex flex-col h-[100dvh] bg-[var(--bg)]/95 backdrop-blur-xl shadow-2xl animate-in slide-in-from-bottom duration-300 ease-out pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+            <div className="absolute inset-0 flex flex-col h-[100dvh] bg-[var(--bg)]/95 backdrop-blur-xl shadow-sm animate-in slide-in-from-bottom duration-300 ease-out pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
 
                 {/* Header */}
                 <div className="shrink-0 relative px-4 h-14 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] backdrop-blur-md">
@@ -135,7 +135,7 @@ function EquationEditorContent({
                     style={{ paddingBottom: `calc(${dockHeight}px + env(safe-area-inset-bottom) + 24px)` }}
                 >
                     {/* Input Card */}
-                    <div className="bg-[var(--bg-surface)] rounded-2xl border border-[var(--border)] shadow-sm p-4 min-h-[140px] relative">
+                    <div className="bg-[var(--bg-surface)] rounded-lg border border-[var(--border)] shadow-sm p-4 min-h-[140px] relative">
                         {/* Wrapper for click gesture focus */}
                         <div
                             className="w-full"

@@ -1,5 +1,5 @@
 import type { DefinitionsMap, RenderConfig, SampleResult } from './types';
-import { Evaluator } from './Evaluator';
+import { Evaluator, type EvaluatorScope } from './Evaluator';
 
 export class Sampler {
     static sample(defs: DefinitionsMap, config: RenderConfig): SampleResult {
@@ -9,7 +9,7 @@ export class Sampler {
         // Actually we need to handle specific function definitions.
 
         // 1. Setup Scope with independent variables (a=1 etc)
-        const constantScope: Record<string, any> = {};
+        const constantScope: EvaluatorScope = {};
         Object.values(defs).forEach(def => {
             if (def.params.length === 0 && !def.target.includes('(')) {
                 // Constant assignment like a=1
@@ -136,7 +136,7 @@ export class Sampler {
         const grid: { x: number, y: number, z: number }[][] = [];
         const points: { x: number, y: number, z: number }[] = []; // Also populate flat points for debugging/dots
 
-        let zFn: (scope: any) => any = () => 0;
+        let zFn: (scope: EvaluatorScope) => unknown = () => 0;
         if (defs['z']) zFn = evaluator.compile(defs['z'].expr);
         // Support z(x,y)? 
 

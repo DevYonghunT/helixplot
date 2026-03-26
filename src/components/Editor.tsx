@@ -61,7 +61,7 @@ export const Editor = forwardRef<HTMLTextAreaElement, EditorProps>(({
                     placeholder={t('editor.input_placeholder')}
                 />
             ) : (
-                <div className="flex-1 w-full bg-[var(--bg)] border border-[var(--border)] rounded-2xl overflow-hidden min-h-0">
+                <div className="flex-1 w-full bg-[var(--bg)] border border-[var(--border)] rounded-lg overflow-hidden min-h-0">
                     <EquationEditor
                         latex={latex}
                         compiledExpr={compiledExpr}

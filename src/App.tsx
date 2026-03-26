@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useMemo, useCallback } from "react";
 import { AppShell } from "./components/AppShell";
 import { TopBar } from "./components/TopBar";
 import { InputPanel } from "./components/InputPanel";
@@ -94,7 +94,7 @@ export default function App() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const handlePresetChange = (newId: string) => {
+    const handlePresetChange = useCallback((newId: string) => {
         // Save current expression to history before switching
         if (input.trim()) addToHistory(input, latexInput);
 
@@ -105,7 +105,7 @@ export default function App() {
 
         setInput(p.code);
         setLatexInputRaw(p.latex ?? "");
-    };
+    }, [input, latexInput, addToHistory, setPreset, incrementPresetChange, setInput, setLatexInputRaw]);
 
     // Theme class sync
     useEffect(() => {
@@ -113,7 +113,7 @@ export default function App() {
         document.documentElement.classList.add(theme === "diagram" ? "theme-diagram" : "theme-modern");
     }, [theme]);
 
-    const viewportProps = {
+    const viewportProps = useMemo(() => ({
         mode: config.mode,
         data,
         valBound: bound,
@@ -121,7 +121,7 @@ export default function App() {
         planeTheme,
         playbackRt,
         config
-    };
+    }), [config, data, bound, center, planeTheme, playbackRt]);
 
     const editorNode = (
         <Editor
@@ -179,7 +179,7 @@ export default function App() {
                             <Viewport
                                 type="3d"
                                 showDiagramElements={true}
-                                className="w-full h-full rounded-2xl"
+                                className="w-full h-full rounded-lg"
                                 driveClock={true}
                                 {...viewportProps}
                             />
@@ -197,11 +197,11 @@ export default function App() {
                                     />
                                 </div>
 
-                                <div className="hidden sm:grid h-full grid-cols-2 grid-rows-2 gap-3">
-                                    <Viewport type="3d" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)]" {...viewportProps} showDiagramElements={true} driveClock={true} />
-                                    <Viewport type="z" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)]" {...viewportProps} showDiagramElements={true} />
-                                    <Viewport type="y" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)]" {...viewportProps} showDiagramElements={true} />
-                                    <Viewport type="x" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)]" {...viewportProps} showDiagramElements={true} />
+                                <div className="hidden sm:grid h-full grid-cols-2 grid-rows-2 gap-4">
+                                    <Viewport type="3d" className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm" {...viewportProps} showDiagramElements={true} driveClock={true} />
+                                    <Viewport type="z" className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm" {...viewportProps} showDiagramElements={true} />
+                                    <Viewport type="y" className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm" {...viewportProps} showDiagramElements={true} />
+                                    <Viewport type="x" className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm" {...viewportProps} showDiagramElements={true} />
                                 </div>
                             </>
                         )}

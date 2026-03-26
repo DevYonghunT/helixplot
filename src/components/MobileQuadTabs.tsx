@@ -36,13 +36,13 @@ export function MobileQuadTabs({
         <div className="h-full flex flex-col">
             {/* Tabs */}
             <div className="px-3 pt-3">
-                <div className="inline-flex rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] p-1 gap-1 overflow-x-auto max-w-full no-scrollbar">
+                <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm p-1 gap-1 overflow-x-auto max-w-full no-scrollbar">
                     {TABS.map((t) => (
                         <button
                             key={t.key}
                             onClick={() => setActive(t.key)}
                             className={`px-3 py-1.5 text-xs font-bold rounded-xl transition-all ${active === t.key
-                                ? "bg-[var(--accent)] text-white shadow-sm"
+                                ? "bg-[var(--accent-gold)] text-[var(--accent-gold-text)] shadow-sm"
                                 : "text-[var(--text-muted)] hover:bg-[var(--hover)]"
                                 }`}
                         >
@@ -54,7 +54,7 @@ export function MobileQuadTabs({
 
             {/* Active viewport */}
             <div className="flex-1 p-3 min-h-0">
-                <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] overflow-hidden">
+                <div className="h-full rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
                     <div className="px-3 py-2 text-xs font-semibold tracking-wide text-[var(--muted)]">
                         {active.toUpperCase()} VIEW
                     </div>

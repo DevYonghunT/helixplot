@@ -56,7 +56,7 @@ function PlaneSetting({
     const { t } = useTranslation();
 
     return (
-        <div className="flex flex-col items-center p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)]">
+        <div className="flex flex-col items-center p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)]">
             <div className="text-sm font-bold mb-3 w-full text-center border-b border-[var(--border)] pb-2">{label}</div>
 
             <div className="flex gap-4 w-full justify-center">
@@ -145,7 +145,7 @@ function LanguageSelect({ value, onChange }: { value: string, onChange: (v: stri
                 <SelectValue placeholder={getLabel(value)} />
             </SelectTrigger>
             {open && (
-                <div className="absolute top-full left-0 w-full mt-1 bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-lg z-50 overflow-hidden py-1">
+                <div className="absolute top-full left-0 w-full mt-1 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm z-50 overflow-hidden py-1">
                     <button onClick={() => { onChange('en'); setOpen(false); }} className="w-full text-left px-3 py-2 text-sm hover:bg-[var(--bg-button)]">English (United States)</button>
                     <button onClick={() => { onChange('ko'); setOpen(false); }} className="w-full text-left px-3 py-2 text-sm hover:bg-[var(--bg-button)]">한국어 (대한민국)</button>
                 </div>
@@ -197,7 +197,7 @@ export function SettingsModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
-            <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('app.settings')} className="w-full max-w-sm sm:max-w-2xl bg-[var(--card)] rounded-3xl shadow-2xl border border-[var(--border)] overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
+            <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('app.settings')} className="w-full max-w-sm sm:max-w-2xl bg-[var(--card)] rounded-xl shadow-sm border border-[var(--border)] overflow-hidden flex flex-col max-h-[90vh]" onClick={e => e.stopPropagation()}>
                 <div className="p-4 border-b border-[var(--border)] flex justify-between items-center bg-[var(--bg)]">
                     <h2 className="font-bold text-lg">{t('app.settings')}</h2>
                     <button onClick={onClose} aria-label={t('app.cancel')} className="w-8 h-8 rounded-full hover:bg-[var(--bg-button)] grid place-items-center focus-visible:ring-2 focus-visible:ring-[var(--accent)]">✕</button>
@@ -252,7 +252,7 @@ export function SettingsModal({
                     </button>
                     <button
                         onClick={onClose}
-                        className="px-6 py-2 bg-[var(--accent)] text-white font-semibold rounded-xl active:scale-95 transition-transform shadow-lg shadow-[var(--accent)]/30"
+                        className="px-6 py-2 bg-[var(--accent-gold)] text-[var(--accent-gold-text)] font-semibold rounded-full active:scale-95 transition-transform shadow-sm"
                     >
                         {t('app.apply')}
                     </button>

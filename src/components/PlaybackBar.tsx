@@ -6,7 +6,7 @@ function PlaybackButton({ onClick, children, ariaLabel }: { onClick: () => void;
         <button
             onClick={onClick}
             aria-label={ariaLabel}
-            className="h-10 w-10 grid place-items-center rounded-full bg-[var(--accent)] text-white hover:opacity-90 active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+            className="h-10 w-10 grid place-items-center rounded-full bg-[var(--accent-gold)] text-[var(--accent-gold-text)] hover:opacity-90 active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
             {children}
         </button>
@@ -80,7 +80,7 @@ export function PlaybackBar({
     const tLabel = `t: ${displayState.t.toFixed(2)}`;
 
     return (
-        <div className="mx-auto max-w-[600px] h-16 rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] backdrop-blur px-4 flex items-center gap-4 select-none touch-none">
+        <div className="mx-auto max-w-[600px] h-14 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm backdrop-blur px-4 flex items-center gap-4 select-none touch-none">
             {/* Play/Pause */}
             <PlaybackButton onClick={handleToggle} ariaLabel={playingRef.current ? "Pause" : "Play"}>
                 {playingRef.current ? (

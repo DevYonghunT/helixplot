@@ -54,7 +54,7 @@ export function ToastContainer() {
             {toasts.map((toast) => (
                 <div
                     key={toast.id}
-                    className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-lg backdrop-blur-xl animate-in slide-in-from-right duration-200 max-w-sm"
+                    className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg bg-[var(--card)] border border-[var(--border)] shadow-sm backdrop-blur-xl animate-in slide-in-from-right duration-200 max-w-sm"
                 >
                     <span
                         className="w-6 h-6 rounded-full grid place-items-center text-white text-xs font-bold shrink-0"

@@ -17,8 +17,8 @@ export class ExpressionParser {
                     // Overwrite if exists, simple logic for MVP
                     definitions[def.target] = def;
                 }
-            } catch (e: any) {
-                errors.push(`Line ${index + 1}: ${e.message}`);
+            } catch (e: unknown) {
+                errors.push(`Line ${index + 1}: ${e instanceof Error ? e.message : String(e)}`);
             }
         });
 
