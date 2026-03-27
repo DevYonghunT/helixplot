@@ -16,7 +16,7 @@ import { shaderMaterial } from '@react-three/drei';
 const CurveShaderMaterial = shaderMaterial(
     {
         uTime: 0,
-        uColor: new THREE.Color("#6366f1"),
+        uColor: new THREE.Color("#1e293b"),
         uTracerColor: new THREE.Color("#ffffff"),
         uOpacity: 1.0
     },
@@ -73,7 +73,10 @@ declare global {
     }
 }
 
+const CURVE_TUBE_RADIUS = 0.06;
+
 export const CurveRenderer: React.FC<RendererProps> = ({ data, color, opacity = 1 }) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- custom shader material has dynamic uniforms
     const materialRefs = useRef<any[]>([]);
     const prevTubesRef = useRef<THREE.TubeGeometry[]>([]);
 
@@ -111,7 +114,7 @@ export const CurveRenderer: React.FC<RendererProps> = ({ data, color, opacity = 
             } else {
                 if (current.length > 1) {
                     const curve = new THREE.CatmullRomCurve3(current);
-                    tubes.push(new THREE.TubeGeometry(curve, current.length * 2, 0.06, 5, false));
+                    tubes.push(new THREE.TubeGeometry(curve, current.length * 2, CURVE_TUBE_RADIUS, 5, false));
                 }
                 current = [];
             }
@@ -119,7 +122,7 @@ export const CurveRenderer: React.FC<RendererProps> = ({ data, color, opacity = 
 
         if (current.length > 1) {
             const curve = new THREE.CatmullRomCurve3(current);
-            tubes.push(new THREE.TubeGeometry(curve, current.length * 2, 0.06, 5, false));
+            tubes.push(new THREE.TubeGeometry(curve, current.length * 2, CURVE_TUBE_RADIUS, 5, false));
         }
 
         prevTubesRef.current = tubes;
@@ -147,7 +150,7 @@ export const CurveRenderer: React.FC<RendererProps> = ({ data, color, opacity = 
                     {/* @ts-ignore */}
                     <curveShaderMaterial
                         ref={(el: any) => { materialRefs.current[i] = el; }}
-                        uColor={new THREE.Color(color || "#6366f1")}
+                        uColor={new THREE.Color(color || "#1e293b")}
                         uTracerColor={new THREE.Color("#ffffff")}
                         uOpacity={opacity}
                         transparent={opacity < 1}

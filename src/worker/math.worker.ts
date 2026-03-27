@@ -7,7 +7,7 @@ const api = {
     sample(defs: DefinitionsMap, config: RenderConfig) {
         return Sampler.sample(defs, config);
     },
-    evaluate(expr: string, scope: any = {}) {
+    evaluate(expr: string, scope: Record<string, unknown> = {}) {
         const evaluator = new Evaluator(scope);
         return evaluator.evaluate(expr);
     }

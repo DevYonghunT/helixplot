@@ -101,10 +101,10 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
             <div className="flex flex-col items-center gap-6">
                 {/* App icon placeholder - animated helix */}
                 <div
-                    className="w-24 h-24 rounded-3xl flex items-center justify-center"
+                    className="w-24 h-24 rounded-xl flex items-center justify-center"
                     style={{
-                        background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%)',
-                        boxShadow: '0 8px 32px rgba(99, 102, 241, 0.4)',
+                        background: '#1e293b',
+                        boxShadow: '0 8px 32px rgba(30, 41, 59, 0.3)',
                     }}
                 >
                     <svg
@@ -161,7 +161,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
                                 key={i}
                                 className="w-2 h-2 rounded-full"
                                 style={{
-                                    background: 'rgba(99, 102, 241, 0.8)',
+                                    background: 'rgba(245, 158, 11, 0.8)',
                                     animation: `splash-pulse 1s ease-in-out ${i * 0.15}s infinite`,
                                 }}
                             />

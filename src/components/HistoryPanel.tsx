@@ -35,7 +35,7 @@ export function HistoryPanel({ open, onClose, onLoad }: HistoryPanelProps) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={t('history.title')}
-                className="w-full max-w-md bg-[var(--card)] rounded-3xl shadow-2xl border border-[var(--border)] overflow-hidden flex flex-col max-h-[80vh]"
+                className="w-full max-w-md bg-[var(--card)] rounded-xl shadow-sm border border-[var(--border)] overflow-hidden flex flex-col max-h-[80vh]"
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
@@ -79,7 +79,7 @@ export function HistoryPanel({ open, onClose, onLoad }: HistoryPanelProps) {
                             {items.map((item) => (
                                 <div
                                     key={item.id}
-                                    className="flex items-center gap-2 p-3 rounded-2xl bg-[var(--bg)] border border-[var(--border)] group"
+                                    className="flex items-center gap-2 p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] group"
                                 >
                                     <div className="flex-1 min-w-0 cursor-pointer" onClick={() => handleLoad(item)}>
                                         <div className="text-sm font-medium truncate">{item.name}</div>

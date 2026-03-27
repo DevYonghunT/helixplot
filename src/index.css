@@ -1,53 +1,74 @@
 @import "tailwindcss";
 
+/* ── Design Tokens ── */
+:root {
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --radius-card: 8px;
+  --radius-modal: 12px;
+  --radius-button: 9999px;
+}
+
+/* ── Light Theme (Navy accent) ── */
 :root.theme-diagram {
-  --bg: #fbfafd;
+  --bg: #f8fafc;
   --text: #111827;
   --muted: rgba(17, 24, 39, .55);
-  --card: rgba(255, 255, 255, .82);
-  --border: rgba(99, 102, 241, .18);
-  --shadow: 0 10px 30px rgba(17, 24, 39, .08);
-  --accent: #6366f1;
+  --card: rgba(255, 255, 255, .92);
+  --border: rgba(30, 41, 59, .12);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --accent: #1e293b;
+  --accent-gold: #f59e0b;
   --bg-surface: #ffffff;
   --bg-elevated: rgba(248, 250, 252, 0.92);
   --text-secondary: #1e293b;
   --text-tertiary: #94a3b8;
   --border-subtle: rgba(0, 0, 0, 0.05);
   --bg-button: #f1f5f9;
-  --bg-button-active: rgba(99, 102, 241, 0.12);
-  --text-accent: #4f46e5;
+  --bg-button-active: rgba(30, 41, 59, 0.08);
+  --text-accent: #1e293b;
   --handle-color: rgba(203, 213, 225, 0.8);
   --segment-active-bg: #ffffff;
   --segment-active-text: #111827;
-  --segment-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --segment-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --curve-color: #1e293b;
+  --accent-gold-text: #78350f;
 }
 
+/* ── Dark Theme (Gold accent) ── */
 :root.theme-modern {
   --bg: #0b0f17;
   --text: #e5e7eb;
   --muted: rgba(229, 231, 235, .58);
   --card: rgba(255, 255, 255, .06);
   --border: rgba(255, 255, 255, .10);
-  --shadow: 0 18px 40px rgba(0, 0, 0, .45);
-  --accent: #8b5cf6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  --accent: #f59e0b;
+  --accent-gold: #f59e0b;
   --bg-surface: rgba(30, 41, 59, 0.9);
   --bg-elevated: rgba(15, 23, 42, 0.92);
   --text-secondary: #e2e8f0;
   --text-tertiary: rgba(148, 163, 184, 0.7);
   --border-subtle: rgba(255, 255, 255, 0.06);
   --bg-button: rgba(255, 255, 255, 0.1);
-  --bg-button-active: rgba(139, 92, 246, 0.2);
-  --text-accent: #a78bfa;
+  --bg-button-active: rgba(245, 158, 11, 0.15);
+  --text-accent: #fbbf24;
   --handle-color: rgba(255, 255, 255, 0.2);
   --segment-active-bg: rgba(255, 255, 255, 0.12);
   --segment-active-text: #e5e7eb;
   --segment-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --curve-color: #60a5fa;
+  --accent-gold-text: #78350f;
 }
 
 body {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: 'Outfit', 'Pretendard Variable', sans-serif;
 }
 
 /* Global focus-visible styles for keyboard navigation */
@@ -144,9 +165,9 @@ math-field::part(controls) {
 .eqm-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  padding: 14px;
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -173,8 +194,8 @@ math-field::part(controls) {
 /* Compact bar (MathToolbar) */
 .eqm-bar {
   display: flex;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 8px 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }

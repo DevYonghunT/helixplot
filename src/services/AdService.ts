@@ -66,6 +66,7 @@ class AdServiceImpl {
     private lastInterstitialAt = 0;
     private isNative: boolean;
     private initialized = false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- dynamic Capacitor plugin
     private admobPlugin: any = null;
 
     constructor(config: Partial<AdConfig> = {}) {

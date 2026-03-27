@@ -49,7 +49,7 @@ export function MobileSheet({
             }}
         >
             <div
-                className={`flex flex-col rounded-t-3xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] backdrop-blur transition-transform duration-200 ${translate}`}
+                className={`flex flex-col rounded-t-xl border border-[var(--border)] bg-[var(--card)] shadow-sm backdrop-blur transition-transform duration-200 ${translate}`}
                 style={{
                     maxHeight: "85dvh" // Increased height to accommodate keyboard
                 }}
@@ -64,14 +64,14 @@ export function MobileSheet({
                 <div className="px-3 pb-2 flex gap-2 shrink-0">
                     <button
                         onClick={() => setTab("playback")}
-                        className={`flex-1 h-9 rounded-2xl border border-[var(--border)] text-sm ${tab === "playback" ? "bg-[var(--accent)] text-white" : "bg-transparent"
+                        className={`flex-1 h-12 rounded-full border border-[var(--border)] text-sm font-medium ${tab === "playback" ? "bg-[var(--accent-gold)] text-[var(--accent-gold-text)]" : "bg-transparent"
                             }`}
                     >
                         {t('mobile.playback')}
                     </button>
                     <button
                         onClick={() => setTab("input")}
-                        className={`flex-1 h-9 rounded-2xl border border-[var(--border)] text-sm ${tab === "input" ? "bg-[var(--accent)] text-white" : "bg-transparent"
+                        className={`flex-1 h-12 rounded-full border border-[var(--border)] text-sm font-medium ${tab === "input" ? "bg-[var(--accent-gold)] text-[var(--accent-gold-text)]" : "bg-transparent"
                             }`}
                     >
                         {t('mobile.input')}

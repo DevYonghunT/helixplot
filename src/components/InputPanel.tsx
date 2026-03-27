@@ -1,5 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Card } from "./ui/Card";
+import { Button } from "./ui/Button";
 
 export function InputPanel({
     editor,
@@ -16,15 +18,12 @@ export function InputPanel({
 
     return (
         <div className="flex flex-col gap-2">
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow)] backdrop-blur p-3">
+            <Card className="backdrop-blur p-4">
                 <div className="flex items-center justify-between">
                     <div className="text-sm font-semibold">{t('mobile.input')}</div>
-                    <button
-                        onClick={onRender}
-                        className="h-8 px-3 rounded-xl bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 active:scale-[0.99]"
-                    >
+                    <Button variant="primary" onClick={onRender} className="h-8 px-4 text-sm">
                         {t('input.render')}
-                    </button>
+                    </Button>
                 </div>
 
                 <div className="mt-2">{editor}</div>
@@ -40,7 +39,7 @@ export function InputPanel({
                 <div className="mt-2 text-[11px] text-[var(--muted)]">
                     {t('input.tip')}
                 </div>
-            </div>
+            </Card>
 
             {paramSlider}
         </div>
